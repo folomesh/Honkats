@@ -1,23 +1,26 @@
-//Variable declaration
+//Variable declaration - leave commented
+Cat[] cats;
 
 //Declaring images - leave commented
-//PImage[] cats
+//PImage[] catsI
 //PImage bed;
+
 
 void setup() {
   size(1000,1000);
   background(255);
   //Loading images - leave commented
-  //cats = new PImage[2];
-  //for (int i = 0; i < cats.length; i++) {
-    //cats[i] = loadimage("cat " + (i) + ".png");
+  //catsI = new PImage[2];
+  //for (int i = 0; i < catsI.length; i++) {
+    //catsI[i] = loadimage("cat " + (i) + ".png");
   //bed = loadImage("cat_bed.png");
+  cats = new Cat[2];
 }
 
 void draw() {
   //Calls a function from the Cat class to display cats, handing over a value for a
   //specific cat and x&y positions - leave commented
-  //cat.display(0, 200,600);
-  //cat.display(1, 400,400);
-  //cat.display(2, 600,600);
+  //cats[0].display_cat(0, 200,600);
+  //cats[1].display_cat(1, 400,400);
+  //cats[2].display_cat(2, 600,600);
 }
