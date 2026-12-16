@@ -3,6 +3,7 @@ class Cat {
   PVector position;
   
   void display(int i, float x,float y) {
+    
     PVector position = new PVector(x,y);
     
     //Displays imgaes of cat beds at specified x and y values
