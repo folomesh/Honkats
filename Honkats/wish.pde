@@ -40,15 +40,5 @@ class Wish {
     int i = int(f);
     return i;
   }
-  
-  //Runs the new_wish() function and gets an integer to randomise a wish upon its 
-  //completion
-  void wish_completed(int i) {
-    
-     if (catWish_completed[i] == true) {
-       wish_items[i] = wishes[i].new_wish();
-      catWish_completed[i] = false;
-      
-    }
-  }
+
 }
