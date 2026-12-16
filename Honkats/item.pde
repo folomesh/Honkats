@@ -7,9 +7,6 @@ class Item {
   PVector acceleration;
   
   PVector mouse_position;
-  PVector item0_position;
-  PVector item1_position;
-  PVector item2_position;
   
   PVector[] item_positions;
   
