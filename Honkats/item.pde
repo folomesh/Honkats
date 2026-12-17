@@ -1,23 +1,15 @@
 class Item {
   
   PVector position;
-  PVector velocity;
 
-   float gravity = 0.5;
-  PVector acceleration;
-  
   PVector[] item_positions;
   
   float x;
   float y;
   
   Item() {
-    //base velocity is equal to 0, stores accumulated acceleration
-    velocity = new PVector(10,0);
     //sets the position to the specified x and y variables
     position = new PVector(x, y);
-    //constant acceleration on the y axis
-    acceleration = new PVector(0, gravity);
       
     item_positions = new PVector[3];
     for (int i = 0; i < item_positions.length; i++) {
