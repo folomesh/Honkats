@@ -1,13 +1,16 @@
 class Mood {
   
   PVector[] mood_positions;
+  boolean[] mood_progress;
   
   float mood_timer_length = 300;
-  float mood_timer = 0;
-  boolean mood_progress;
   
   Mood() {
     mood_positions = new PVector[3];
+    mood_progress = new boolean[3];
+    //for (int i = 0; i < mood_timer.length; i++) {
+      //mood_timer[i] = 0;
+    //}
     for (int i = 0; i < mood_positions.length; i++) {
       mood_positions[i] = new PVector(0,0);
     }
@@ -15,30 +18,37 @@ class Mood {
     mood_positions[1].set(645,150);
     mood_positions[2].set(845,322);
   }
-  void display(int i) {
+  void display(int m, int i) {
     
-    image(moodI[i], mood_positions[i].x, mood_positions[i].y);
-    moodI[i].resize(50,0);
+    if (m < 3) {
+    image(moodI[m], mood_positions[i].x, mood_positions[i].y);
+    moodI[m].resize(50,0);
+    }
+    //else {
+      //loss = true;
+    //}
   }
   
-  //Times 5 seconds to use for mood progression.
-  void timer() {
+  //Times 5 seconds to use for mood progression
+  void timer(int i) {
     
     //Goes up every frame
-    mood_timer +=1; 
+    mood_timer[i] += 1; 
     
     //Resets the Timer
-    if (mood_timer > mood_timer_length) {
-      mood_timer = 0;
-      mood_progress = true;
+    if (mood_timer[i] > mood_timer_length) {
+      mood_timer[i] = 0;
+      mood_progress[i] = true;
     }
   }
-  void mood_phases() {
-    if (mood_progress == true) {
-      for (int i = 0; i < mood.length; i++) {
-        cat_mood[i] +=1;
-      }
-      mood_progress = false;
+  
+  //Progresses mood of the cat to the next stage
+  void phases(int i) {
+    if (mood_progress[i] == true) {
+      cat_mood[i] +=1;
     }
+    mood_progress[i] = false;
   }
+  
+  
 }

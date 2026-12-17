@@ -6,8 +6,6 @@ class Item {
    float gravity = 0.5;
   PVector acceleration;
   
-  PVector mouse_position;
-  
   PVector[] item_positions;
   
   float x;
@@ -20,8 +18,6 @@ class Item {
     position = new PVector(x, y);
     //constant acceleration on the y axis
     acceleration = new PVector(0, gravity);
-    
-    mouse_position = new PVector(mouseX, mouseY);
       
     item_positions = new PVector[3];
     for (int i = 0; i < item_positions.length; i++) {
@@ -42,6 +38,7 @@ class Item {
     
     if (is_held[i] == true) {
       position.set(mouse_position.sub(item_positions[i]));
+      mouse_position.set(mouseX,mouseY);
     }
   }
 }

@@ -11,6 +11,7 @@ Wish wish_clouds;
 int[] wish_items;
 float wishes_completed;
 int[] cat_mood;
+float[] mood_timer;
 
 //Declaring images
 PImage[] catsI;
@@ -22,10 +23,13 @@ PImage wishCloud_left;
 PImage[] moodI;
 
 PVector[] cat_pos;
+PVector mouse_position;
 
 void setup() {
   size(1000, 1000);
   imageMode(CENTER);
+  
+  mouse_position = new PVector(mouseX, mouseY);
   
   cat_pos = new PVector[3];
   for (int i = 0; i < cat_pos.length; i++) {
@@ -67,16 +71,22 @@ void setup() {
   wish_items = new int[3];
   cat_mood = new int[3];
   is_held = new boolean[3];
+  mood_timer = new float[3];
   
   //Runs at the start to generate intiial wishes
     for (int i = 0; i < wishes.length; i++) {
       wishes[i] = new Wish();
       wish_items[i] = wishes[i].new_wish();
     }
-
+    
+    for (int i = 0; i < mood.length; i++) {
+      cat_mood[i] = 0;
+    }
 }
 
 void draw() {
+  
+  mouse_position.set(mouseX, mouseY);
   
   background(255);
   //Creates new cat objects in the array until the array is filled
@@ -87,18 +97,13 @@ void draw() {
     cats[i].display(i, cat_pos[i].x, cat_pos[i].y);
   } //<>//
    
-  //Displays all of the items for the cats' wishes and runs the function to
-  //initialise their movement
-  for (int i = 0; i < items.length; i++) {
-    items[i] = new Item();
-    items[i].movement(i);
-    items[i].display(i);
-  }
   for (int i = 0; i < mood.length; i++) {
     mood[i] = new Mood();
-    mood[i].display(cat_mood[i]);
+    mood[i].display(cat_mood[i], i);
+    mood[i].timer(i);
+    mood[i].phases(i);
   }
-
+  
   //Calls a function from the Wish class to display wish cloud, handing over a value
   //for a specific wish cloud and x&y positions
   wish_clouds.display_wish_cloud(0, cat_pos[0].x-130, cat_pos[0].y-175);
@@ -111,58 +116,78 @@ void draw() {
     wishes[1].display_wish(wish_items[1], cat_pos[1].x+150, cat_pos[1].y-190);
     wishes[2].display_wish(wish_items[2], cat_pos[2].x+150, cat_pos[2].y-190);
   }
+  
+  //Displays all of the items for the cats' wishes and runs the function to
+  //initialise their movement
+  for (int i = 0; i < items.length; i++) {
+    items[i] = new Item();
+    items[i].movement(i);
+    items[i].display(i);
+  }
 }
 
 //Checks if the mouse was pressed over one of the items and stores in the variable the
 //held state
 void mousePressed() {
   
-  if (((mouseX >= ((items[0].x+225)-70)) && (mouseX <= items[0].x+225+70) && 
-  (mouseY >= ((items[0].y+850-30))) && (mouseY <= items[0].y+850+30))) {
+  if (((mouse_position.x >= ((items[0].x+225)-70)) && (mouse_position.x <= items[0].x+225+70) && 
+  (mouse_position.y >= ((items[0].y+850-30))) && (mouse_position.y <= items[0].y+850+30))) {
     is_held[0] = true;
     item_held = 0;
   }
-  else if (((mouseX >= ((items[1].x+501)-70)) && (mouseX <= items[1].x+501+70) && 
-  (mouseY >= ((items[1].y+850-30))) && (mouseY <= items[1].y+850+30))) {
+  else if (((mouse_position.x >= ((items[1].x+501)-70)) && (mouse_position.x <= items[1].x+501+70) && 
+  (mouse_position.y >= ((items[1].y+850-30))) && (mouse_position.y <= items[1].y+850+30))) {
     is_held[1] = true;
     item_held = 1;
   }
-  else if (((mouseX >= ((items[2].x+777)-70)) && (mouseX <= items[2].x+777+70) && 
-  (mouseY >= ((items[2].y+850-30))) && (mouseY <= items[2].y+850+30))) {
+  else if (((mouse_position.x >= ((items[2].x+777)-70)) && (mouse_position.x <= items[2].x+777+70) && 
+  (mouse_position.y >= ((items[2].y+850-30))) && (mouse_position.y <= items[2].y+850+30))) {
     is_held[2] = true;
     item_held = 2;
   }
 }
 
-//Checks if the mouse was released over one of the cats with an appropriate item held
+//Checks if the mouse was released over one of the cats with an appropriate item held //<>//
 void mouseReleased() {
   
-  if (((mouseX >= cat_pos[0].x-80) && (mouseX <= cat_pos[0].x+90) && 
-  (mouseY >= cat_pos[0].y-100) && (mouseY <= cat_pos[0].y+40)) && 
-  (item_held == wish_items[0])) {
+  if (((mouse_position.x >= cat_pos[0].x-70) && (mouse_position.x <= cat_pos[0].x+80)
+  && (mouse_position.y >= cat_pos[0].y-100) && (mouse_position.y <= cat_pos[0].y+40))
+  && (item_held == wish_items[0])) {
     //Temporatily stores the completed wish state for the score count
     catWish_completed = true;
+    //Sets cat mood back to happy
+    cat_mood[0] = 0;
     //Runs the new_wish() function and gets an integer to randomise a wish upon its 
     //completion
     wish_items[0] = wishes[0].new_wish();
+    //Resets the mood timer
+    mood_timer[0] = 0;
   }
-  else if (((mouseX >= cat_pos[1].x-80) && (mouseX <= cat_pos[1].x+90) && 
-  (mouseY >= cat_pos[1].y-100) && (mouseY <= cat_pos[1].y+40)) && 
-  (item_held == wish_items[1])) {
+  else if (((mouse_position.x >= cat_pos[1].x-70) && 
+  (mouse_position.x <= cat_pos[1].x+80) && (mouse_position.y >= cat_pos[1].y-100)
+  && (mouse_position.y <= cat_pos[1].y+40)) && (item_held == wish_items[1])) {
     //Temporatily stores the completed wish state for the score count
     catWish_completed = true;
+    //Sets cat mood back to happy
+    cat_mood[1] = 0;
     //Runs the new_wish() function and gets an integer to randomise a wish upon its 
     //completion
     wish_items[1] = wishes[1].new_wish();
+    //Resets the mood timer
+    mood_timer[1] = 0;
   }
-  else if (((mouseX >= cat_pos[2].x-80) && (mouseX <= cat_pos[2].x+90) && 
-  (mouseY >= cat_pos[2].y-100) && (mouseY <= cat_pos[2].y+40)) && 
-  (item_held == wish_items[2])) {
+  else if (((mouse_position.x >= cat_pos[2].x-70) && 
+  (mouse_position.x <= cat_pos[2].x+80) && (mouse_position.y >= cat_pos[2].y-100) 
+  && (mouse_position.y <= cat_pos[2].y+40)) && (item_held == wish_items[2])) {
     //Temporatily stores the completed wish state for the score count
     catWish_completed = true;
+    //Sets cat mood back to happy
+    cat_mood[2] = 0;
     //Runs the new_wish() function and gets an integer to randomise a wish upon its 
     //completion
     wish_items[2] = wishes[2].new_wish();
+    //Resets the mood timer
+    mood_timer[2] = 0;
   }
   //resets the held state for all the variables
   for (int i = 0; i < is_held.length; i++) {
