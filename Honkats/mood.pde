@@ -49,6 +49,4 @@ class Mood {
     }
     mood_progress[i] = false;
   }
-  
-  
 }
