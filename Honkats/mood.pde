@@ -24,9 +24,6 @@ class Mood {
     image(moodI[m], mood_positions[i].x, mood_positions[i].y);
     moodI[m].resize(50,0);
     }
-    //else {
-      //loss = true;
-    //}
   }
   
   //Times 5 seconds to use for mood progression
@@ -49,6 +46,4 @@ class Mood {
     }
     mood_progress[i] = false;
   }
-  
-  
 }

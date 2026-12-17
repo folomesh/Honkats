@@ -1,5 +1,6 @@
 class Wish {
   
+  int r;
   PVector position;
   
   Wish() {
@@ -35,10 +36,15 @@ class Wish {
   
   //Randomises a number between 0 and 3 and translates it to an integer to use
   //for the wish_items array
-  int new_wish() {
+  int new_wish(int w) {
     float f = random(0,3);
-    int i = int(f);
-    return i;
+    if (int(f) == w) {
+      new_wish(w);
+    }
+    else {
+      r = int(f);
+    }
+    return r;
   }
 
 }
