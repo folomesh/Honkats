@@ -7,6 +7,7 @@ Item[] items;
 Mood[] mood;
 boolean catWish_completed;
 boolean game_is_over;
+boolean reset_pressed;
 int item_held;
 int[] wish_items;
 int[] cat_mood;
@@ -83,6 +84,7 @@ void setup() {
       wish_items[i] = wishes[i].new_wish(-1);
     }
     
+    //Sets cat moods to happy at the start
     for (int i = 0; i < mood.length; i++) {
       cat_mood[i] = 0;
     }
@@ -93,7 +95,7 @@ void draw() {
   mouse_position.set(mouseX, mouseY);
   
   background(255);
-  if (game_is_over == false) {
+  if (game_is_over == false) { //<>//
   //Creates new cat objects in the array until the array is filled
   for (int i = 0; i < cats.length; i++) { //<>//
     cats[i] = new Cat();
@@ -133,7 +135,7 @@ void draw() {
   
   //Causes a game over in a loss if the mood progresses past sad
   for (int i = 0; i < cat_mood.length; i++) {
-    if (cat_mood[i] == 1) {
+    if (cat_mood[i] == 3) {
       game_over.loss();
     }
   }
@@ -145,9 +147,9 @@ void mousePressed() {
   
   if (((mouse_position.x >= ((items[0].x+225)-70)) && 
   (mouse_position.x <= items[0].x+225+70) && 
-  (mouse_position.y >= ((items[0].y+850-30))) && 
+  (mouse_position.y >= ((items[0].y+850-30))) &&  //<>//
   (mouse_position.y <= items[0].y+850+30))) {
-    is_held[0] = true; //<>//
+    is_held[0] = true;
     item_held = 0;
   }
   else if (((mouse_position.x >= ((items[1].x+501)-70)) && 
@@ -163,6 +165,10 @@ void mousePressed() {
   (mouse_position.y <= items[2].y+850+30))) {
     is_held[2] = true;
     item_held = 2;
+  }
+  if ((game_is_over == true) && ((mouse_position.x >= 300) && (mouse_position.x <= 700)) && 
+  ((mouse_position.y >= 620) && (mouse_position.y <= 700))) {
+    reset_pressed = true;
   }
 }
 
