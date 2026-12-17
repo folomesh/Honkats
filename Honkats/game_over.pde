@@ -2,7 +2,9 @@ class Game_over {
   
   float game_timer = 3600;
   float game_timer_end = 0;
+  //variable used for storing the time in seconds to show the player time left
   int time_counter;
+  //variables for the text function
   String w;
   char ww = 330;
   char www = 225;
@@ -13,7 +15,9 @@ class Game_over {
   PVector cat_pos = new PVector(500,500);
   
   void win() {
-    w = "Your score: " + (wishes_completed); 
+    //assigns the variable w with the text to use in the text function
+    w = "Your score: " + (wishes_completed);
+    //switches the game state to end of the game preventing gameplay
     game_is_over = true;
     //Displays a happy cat in the middle
     cats[0].display(0, cat_pos.x,cat_pos.y);
@@ -22,13 +26,20 @@ class Game_over {
     //Display score on top of cat
     textSize(64);
     fill(0);
+    //relays the variables to the text function to display the game score
     game_over_text(w,ww,www);
-    //Display try again button under cat
+    //Displays the try again button
     reset();
-    //Add win particles
+    //Displays and moves the particles that appear when the mouse is pressed
+    for (int i = 0; i < particles.size(); i++) {
+      Particles particle = particles.get(i);
+      particle.display();
+      particle.movement();
+    }
   }
   
   void loss() {
+    //switches the game state to end of the game preventing gameplay
     game_is_over = true;
     //Displays a sad cat in the middle
     cats[0].display(0, cat_pos.x,cat_pos.y);
@@ -72,10 +83,15 @@ class Game_over {
   void game_over_text(String i, char ii, char iii) {
     text(i,ii,iii);
   }
+  
+  //displays the try again button and resets the game state
   void reset() {
+    //displays the button
     noFill();
     rect(cat_pos.x-200,cat_pos.y+120,cat_pos.x-100,cat_pos.y-420);
     game_over_text(r,rr,rrr);
+    
+    //resets upon try again button being pressed
     if (reset_pressed == true) {
       //Generates intiial wishes
       for (int i = 0; i < wishes.length; i++) {
@@ -87,8 +103,16 @@ class Game_over {
       for (int i = 0; i < mood.length; i++) {
         cat_mood[i] = 0;
       }
+    //resets game end state
     game_is_over = false;
+    //resets the game timer
     game_timer = 3600;
+    //resets the cats' mood timers
+    for (int i = 0; i < mood_timer.length; i++) {
+      mood_timer[i] = 0;
+    }
+    //sets the variable to false to prevent the bloock of code running again until
+    //being pressed again
     reset_pressed = false;
     }
   }

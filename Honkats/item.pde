@@ -20,12 +20,14 @@ class Item {
     item_positions[2].set(777,850);
   }
   
+  //displays a specific item at the positions for that item using the i variable
   void display(int i) {
     
     image(itemsI[i], position.x+item_positions[i].x, position.y+item_positions[i].y);
     itemsI[i].resize(150,0);
   }
   
+    //initiates movement with the mouse for the currently held item
   void movement(int i) {
     
     if (is_held[i] == true) {

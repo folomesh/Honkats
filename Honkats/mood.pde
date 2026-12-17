@@ -8,9 +8,7 @@ class Mood {
   Mood() {
     mood_positions = new PVector[3];
     mood_progress = new boolean[3];
-    //for (int i = 0; i < mood_timer.length; i++) {
-      //mood_timer[i] = 0;
-    //}
+
     for (int i = 0; i < mood_positions.length; i++) {
       mood_positions[i] = new PVector(0,0);
     }
@@ -18,6 +16,8 @@ class Mood {
     mood_positions[1].set(645,150);
     mood_positions[2].set(845,322);
   }
+  
+  //displays an image of the specific mood (m variable) at the specified positions
   void display(int m, int i) {
     
     if (m < 3) {
@@ -35,6 +35,7 @@ class Mood {
     //Resets the Timer
     if (mood_timer[i] > mood_timer_length) {
       mood_timer[i] = 0;
+      //forces the mood to progress when the timer runs out
       mood_progress[i] = true;
     }
   }

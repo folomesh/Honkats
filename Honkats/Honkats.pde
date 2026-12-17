@@ -1,17 +1,28 @@
 //Variable declaration
+//array for storing whether a specific item is held to initialise movement
 boolean[] is_held;
-boolean[] falling;
 Cat[] cats;
 Wish[] wishes;
 Item[] items;
 Mood[] mood;
+//variable for tenmporary tracking of whether the cat wish was just completed and
+//needs to be added to the score
 boolean catWish_completed;
+//variable for conditional statements to prevent certain blocks of code running
+//if the game has ended
 boolean game_is_over;
+//variable to temporatily store information about the press of try again button
+//to use for a conditional statement in the reset function
 boolean reset_pressed;
+//variable used to store which item is held for comparison with the items cats wish
 int item_held;
+//an array to store which item which cat wishes for
 int[] wish_items;
+//an array to store each cat's mood
 int[] cat_mood;
+//an array to store indivifual timers for the cats' mood phases
 float[] mood_timer;
+//variable used for keeping track of the amound of completed wishes as the score
 int wishes_completed;
 Wish wish_clouds;
 Game_over game_over;
@@ -28,6 +39,9 @@ PImage[] moodI;
 //Declaring PVectors
 PVector[] cat_pos;
 PVector mouse_position;
+
+//Declaring an ArrayList
+ArrayList<Particles> particles;
 
 void setup() {
   size(1000, 1000);
@@ -48,6 +62,8 @@ void setup() {
   wishesI = new PImage[3];
   itemsI = new PImage[3];
   moodI = new PImage[3];
+  
+  particles = new ArrayList<Particles>();
   
   //Loads images
   for (int i = 0; i < catsI.length; i++) {
@@ -70,14 +86,16 @@ void setup() {
   cats = new Cat[3];
   wishes = new Wish[3];
   items = new Item[3];
-  wish_clouds = new Wish();
-  game_over = new Game_over();
   mood = new Mood[3];
   wish_items = new int[3];
   cat_mood = new int[3];
   is_held = new boolean[3];
   mood_timer = new float[3];
   
+  //creates objects
+  wish_clouds = new Wish();
+  game_over = new Game_over();
+   //<>//
   //Runs at the start to generate intiial wishes
     for (int i = 0; i < wishes.length; i++) {
       wishes[i] = new Wish();
@@ -95,7 +113,9 @@ void draw() {
   mouse_position.set(mouseX, mouseY);
   
   background(255);
+  //Prevents the main block of code from running if the game has ended 
   if (game_is_over == false) { //<>//
+  
   //Creates new cat objects in the array until the array is filled
   for (int i = 0; i < cats.length; i++) { //<>//
     cats[i] = new Cat();
@@ -104,10 +124,17 @@ void draw() {
     cats[i].display(i, cat_pos[i].x, cat_pos[i].y);
   }
    
+
   for (int i = 0; i < mood.length; i++) {
+    //creates mood objects in the array
     mood[i] = new Mood();
+    //runs the function to display a mood for a specific cat with cat_mood[i] storing
+    //a mood of a specific cat and i being the cat number for the x&y positions
     mood[i].display(cat_mood[i], i);
+    //runs a timer function so that every cat has individual timers responsible for
+    //their moods
     mood[i].timer(i);
+    //runs a phases function so that every cat has individual mood phases
     mood[i].phases(i);
   }
   
@@ -120,7 +147,7 @@ void draw() {
     //specific wish and x&y positions
     wishes[0].display_wish(wish_items[0], cat_pos[0].x-140, cat_pos[0].y-185);
     wishes[1].display_wish(wish_items[1], cat_pos[1].x+150, cat_pos[1].y-190);
-    wishes[2].display_wish(wish_items[2], cat_pos[2].x+150, cat_pos[2].y-190);
+    wishes[2].display_wish(wish_items[2], cat_pos[2].x+150, cat_pos[2].y-190); //<>//
 
     //Displays all of the items for the cats' wishes and runs the function to
     //initialise their movement
@@ -129,8 +156,11 @@ void draw() {
       items[i].movement(i);
       items[i].display(i);
     }
+    //runs the function to count completed wishes for the game score
     game_over.score_count();
   }
+  //runs the function to track and display the main timer and end the game when it 
+  //reaches 0
   game_over.timer();
   
   //Causes a game over in a loss if the mood progresses past sad
@@ -166,13 +196,22 @@ void mousePressed() {
     is_held[2] = true;
     item_held = 2;
   }
+  //functionality of the try again button allowing reset upon pressing it
   if ((game_is_over == true) && ((mouse_position.x >= 300) && (mouse_position.x <= 700)) && 
   ((mouse_position.y >= 620) && (mouse_position.y <= 700))) {
     reset_pressed = true;
   }
+  //creates particles and adds them to an arraylist upon mouse press if the game has 
+  //ended
+  else if (game_is_over == true) {
+    for (int i = 0; i <= 2; i++) {
+      Particles particle = new Particles(mouse_position.x,mouse_position.y);
+      particles.add(particle);
+    }
+  }
 }
 
-//Checks if the mouse was released over one of the cats with an appropriate item held //<>//
+//Checks if the mouse was released over one of the cats with an appropriate item held
 void mouseReleased() {
   
   if (((mouse_position.x >= cat_pos[0].x-70) && (mouse_position.x <= cat_pos[0].x+80)
